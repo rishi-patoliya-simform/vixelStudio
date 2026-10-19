@@ -46,11 +46,19 @@ const authSlice = createSlice({
      * Clears user data, errors, and login status.
      * @returns {AuthStateType} The reset initial state.
      */
-    logout: () => INITIAL_STATE
+    logout: () => INITIAL_STATE,
+    /**
+     * Clears the last login error (the form hides its banner when the user edits a field).
+     * @param {AuthStateType} state - The current auth state.
+     */
+    clearError: (state: Draft<AuthStateType>) => {
+      state.error = undefined;
+    }
   },
   extraReducers: (builder: ActionReducerMapBuilder<AuthStateType>) => {
     builder.addCase(loginRequest.pending, (state: Draft<AuthStateType>) => {
       state.isLoading = true;
+      state.error = undefined;
     });
     builder.addCase(
       loginRequest.fulfilled,

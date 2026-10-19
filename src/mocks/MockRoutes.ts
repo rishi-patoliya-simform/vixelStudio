@@ -11,6 +11,8 @@ export interface MockRoute {
   respond: (body: unknown) => unknown;
   /** Body for the `empty` mode (lists answer an empty page, single objects keep the success body). */
   respondEmpty?: () => unknown;
+  /** Returns a client error (status + body) for requests the contract rejects; undefined lets the success body through. */
+  reject?: (body: unknown) => { status: number; data: unknown } | undefined;
 }
 
 /**
@@ -22,6 +24,10 @@ export const MOCK_ROUTES: MockRoute[] = [
     name: 'login',
     method: 'post',
     path: '/auth/login',
-    respond: () => JSON.parse(JSON.stringify(login))
+    respond: () => JSON.parse(JSON.stringify(login)),
+    reject: (body) =>
+      (body as { password?: string } | undefined)?.password === 'wrongpass'
+        ? { status: 401, data: { message: 'That email and password don\u2019t match.' } }
+        : undefined
   }
 ];

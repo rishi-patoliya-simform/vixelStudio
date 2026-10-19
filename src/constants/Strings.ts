@@ -117,6 +117,25 @@ const Gallery = freezeStringsObject({
   searchFilled: I18n.t('gallery:searchFilled')
 });
 
+const WelcomeBack = freezeStringsObject({
+  brand: I18n.t('welcomeBack:brand'),
+  title: I18n.t('welcomeBack:title'),
+  subtitle: I18n.t('welcomeBack:subtitle'),
+  emailLabel: I18n.t('welcomeBack:emailLabel'),
+  emailPlaceholder: I18n.t('welcomeBack:emailPlaceholder'),
+  passwordLabel: I18n.t('welcomeBack:passwordLabel'),
+  passwordPlaceholder: I18n.t('welcomeBack:passwordPlaceholder'),
+  showPassword: I18n.t('welcomeBack:showPassword'),
+  hidePassword: I18n.t('welcomeBack:hidePassword'),
+  logIn: I18n.t('welcomeBack:logIn'),
+  loginMismatch: I18n.t('welcomeBack:loginMismatch'),
+  invalidEmail: I18n.t('welcomeBack:invalidEmail'),
+  shortPassword: I18n.t('welcomeBack:shortPassword'),
+  hintPrefix: I18n.t('welcomeBack:hintPrefix'),
+  hintDemoPassword: I18n.t('welcomeBack:hintDemoPassword'),
+  hintSuffix: I18n.t('welcomeBack:hintSuffix')
+});
+
 const Search = freezeStringsObject({
   searchLabel: I18n.t('search:searchLabel'),
   filtersLabel: I18n.t('search:filtersLabel')
@@ -132,6 +151,7 @@ export default Object.freeze({
   Routes,
   Gallery,
   Search,
+  WelcomeBack,
   APIError,
   YupError,
   Home,

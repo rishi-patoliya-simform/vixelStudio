@@ -17,6 +17,9 @@ Used by the WelcomeBack screen ("Log in").
 { "id": "u_1", "email": "you@example.com", "displayName": "Ava Mitchell" }
 ```
 
+**Response 401** (wrong credentials, the screen shows `message` in its error banner): `{ "message": "That email and password don’t match." }`.
+The mock answers it for the password `wrongpass` (the mockup's demo error trigger).
+
 **Errors handled** (message shown from `message`, else a generic text): 4xx client error, 5xx server error, timeout,
 network/connection error, cancelled request.
 

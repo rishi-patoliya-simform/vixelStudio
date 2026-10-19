@@ -60,6 +60,24 @@
     "natureModal": "Nature",
     "welcomeBack": "Welcome back"
   },
+  "welcomeBack": {
+    "brand": "Roam",
+    "title": "Welcome back",
+    "subtitle": "Log in to see your saved experiences.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "logIn": "Log in",
+    "loginMismatch": "That email and password don\u2019t match.",
+    "invalidEmail": "Enter an email like name@example.com",
+    "shortPassword": "Passwords have at least 6 characters",
+    "hintPrefix": "Demo: any valid email with a 6+ character password. Use ",
+    "hintDemoPassword": "wrongpass",
+    "hintSuffix": " to see the error state."
+  },
   "search": {
     "searchLabel": "Search",
     "filtersLabel": "Filters"

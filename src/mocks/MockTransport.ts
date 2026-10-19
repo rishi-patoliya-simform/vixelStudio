@@ -74,7 +74,12 @@ const mockAdapter = async (config: InternalAxiosRequestConfig): Promise<AxiosRes
   if (mode === 'empty' && route.respondEmpty) {
     return respondWith(config, 200, route.respondEmpty());
   }
-  return respondWith(config, 200, route.respond(parseBody(config.data)));
+  const body = parseBody(config.data);
+  const rejection = route.reject?.(body);
+  if (rejection) {
+    return respondWith(config, rejection.status, rejection.data);
+  }
+  return respondWith(config, 200, route.respond(body));
 };
 
 /**
