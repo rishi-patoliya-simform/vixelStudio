@@ -3,6 +3,8 @@ import Svg, { type SvgProps } from 'react-native-svg';
 
 export interface SvgIconProps extends SvgProps {
   size?: number;
+  /** Fills the shapes with the icon color (mockup: `.heart.on svg{fill:currentColor}`). */
+  filled?: boolean;
 }
 
 /**
@@ -17,12 +19,17 @@ const createSvgIcon = (children: ReactNode): React.FC<SvgIconProps> => {
    * @param {SvgIconProps} props - Size, color and svg props.
    * @returns {React.ReactElement} A React Element.
    */
-  const SvgIcon = ({ size = 20, color = 'currentColor', ...rest }: SvgIconProps) => (
+  const SvgIcon = ({
+    size = 20,
+    color = 'currentColor',
+    filled = false,
+    ...rest
+  }: SvgIconProps) => (
     <Svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={filled ? color : 'none'}
       stroke={color}
       strokeWidth={2}
       strokeLinecap="round"

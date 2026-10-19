@@ -48,6 +48,7 @@ const Typography = {
   heading20: token(display.bold, 20, '700'),
   heading20Tight: token(display.bold, 20, '700', 21, -0.5),
   label16Heavy: token(ui.extraBold, 16, '800'),
+  label20Bold: token(ui.bold, 20, '700'),
   label16Bold: token(ui.bold, 16, '700'),
   body16: token(ui.regular, 16, '400'),
   body16Relaxed: token(ui.regular, 16, '400', 25.6),

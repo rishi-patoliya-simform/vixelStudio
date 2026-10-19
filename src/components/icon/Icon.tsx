@@ -9,11 +9,11 @@ import type { IconProps } from './IconTypes';
  * @param {IconProps} props - Icon name, size and color.
  * @returns {React.ReactElement} A React Element.
  */
-const Icon = ({ name, size = 20, color = 'textPrimary', tint, testID }: IconProps) => {
+const Icon = ({ name, size = 20, color = 'textPrimary', tint, filled, testID }: IconProps) => {
   const { theme } = useTheme();
   const Svg = Svgs[name];
   const resolved = tint ?? Colors[theme]?.[color as keyof (typeof Colors)['light']];
-  return <Svg size={scale(size)} color={resolved} testID={testID} />;
+  return <Svg size={scale(size)} color={resolved} filled={filled} testID={testID} />;
 };
 
 export default Icon;

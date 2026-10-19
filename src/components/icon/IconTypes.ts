@@ -8,5 +8,7 @@ export interface IconProps {
   color?: string;
   /** Raw color value (wins over `color`), for colors computed in styles. */
   tint?: string;
+  /** Fills the icon shapes with its color (default outline only). */
+  filled?: boolean;
   testID?: string;
 }

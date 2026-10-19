@@ -18,8 +18,8 @@ const styles = (theme: ThemeMode) =>
     container: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      marginHorizontal: spacing.s20 - half,
-      marginVertical: spacing.s20 - half
+      marginHorizontal: -half,
+      marginVertical: -half
     },
     tile: {
       backgroundColor: Colors[theme]?.surface,

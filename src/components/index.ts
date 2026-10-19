@@ -25,3 +25,4 @@ export * from './experience-list';
 export * from './tag';
 export * from './facts';
 export * from './accordion';
+export * from './book-bar';

@@ -4,7 +4,7 @@ import { DetailNav, Text } from '../../../../components';
 import { scale } from '../../../../theme';
 
 /**
- * Gallery section of the DetailNav component: the default bar with the heart action.
+ * Gallery section of the DetailNav component: the default bar and the active (saved) heart, filled and in the danger color.
  * @returns {React.ReactElement} A React element.
  */
 /** Gallery-only styles. */
@@ -18,6 +18,17 @@ const DetailNavSection = (): React.ReactElement => (
         actionAccessibilityLabel="Favorite"
         backAccessibilityLabel="Back"
         testID="gallery.detailNav.default"
+        onActionPress={() => undefined}
+        onBackPress={() => undefined}
+      />
+    </View>
+    <View style={styles.frame}>
+      <DetailNav
+        isActive
+        actionAccessibilityLabel="Saved"
+        actionTestID="gallery.detailNav.save"
+        backAccessibilityLabel="Back"
+        testID="gallery.detailNav.saved"
         onActionPress={() => undefined}
         onBackPress={() => undefined}
       />
