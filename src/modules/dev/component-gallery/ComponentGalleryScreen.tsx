@@ -15,6 +15,7 @@ import { Strings } from '../../../constants';
 import { useTheme } from '../../../hooks';
 import { Typography, type TypographyToken } from '../../../theme';
 import styleSheet from './ComponentGalleryStyles';
+import componentSections from './sections';
 import useComponentGallery from './useComponentGallery';
 import type { SvgName } from '../../../assets';
 
@@ -98,6 +99,13 @@ const ComponentGalleryScreen: React.FC = (): React.ReactElement => {
             </Pressable>
           </View>
         </View>
+      )}
+      {Object.entries(componentSections).map(([name, Section]) =>
+        sections.includes(name) ? (
+          <View key={name} style={styles.section}>
+            <Section />
+          </View>
+        ) : null
       )}
     </ScrollView>
   );

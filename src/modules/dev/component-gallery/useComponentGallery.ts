@@ -1,7 +1,15 @@
 import { useLocalSearchParams } from 'expo-router';
+import componentSections from './sections';
 import type { ComponentGalleryHookReturnType, GallerySection } from './ComponentGalleryTypes';
 
-const ALL_SECTIONS: GallerySection[] = ['Text', 'Icons', 'States', 'Skeleton', 'Pressable'];
+const ALL_SECTIONS: GallerySection[] = [
+  'Text',
+  'Icons',
+  'States',
+  'Skeleton',
+  'Pressable',
+  ...Object.keys(componentSections)
+];
 
 /**
  * Reads the `section` query param and decides which gallery sections show.

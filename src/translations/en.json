@@ -60,6 +60,10 @@
     "natureModal": "Nature",
     "welcomeBack": "Welcome back"
   },
+  "search": {
+    "searchLabel": "Search",
+    "filtersLabel": "Filters"
+  },
   "gallery": {
     "text": "Text",
     "sample": "The quick brown fox",
@@ -73,6 +77,9 @@
     "loading": "Loading",
     "skeleton": "Skeleton",
     "pressable": "Pressable",
-    "pressMe": "Press me"
+    "pressMe": "Press me",
+    "search": "Search",
+    "searchPlaceholder": "Search experiences",
+    "searchFilled": "Lisbon"
   }
 }

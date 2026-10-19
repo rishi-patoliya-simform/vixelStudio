@@ -111,7 +111,15 @@ const Gallery = freezeStringsObject({
   loading: I18n.t('gallery:loading'),
   skeleton: I18n.t('gallery:skeleton'),
   pressable: I18n.t('gallery:pressable'),
-  pressMe: I18n.t('gallery:pressMe')
+  pressMe: I18n.t('gallery:pressMe'),
+  search: I18n.t('gallery:search'),
+  searchPlaceholder: I18n.t('gallery:searchPlaceholder'),
+  searchFilled: I18n.t('gallery:searchFilled')
+});
+
+const Search = freezeStringsObject({
+  searchLabel: I18n.t('search:searchLabel'),
+  filtersLabel: I18n.t('search:filtersLabel')
 });
 
 /**
@@ -123,6 +131,7 @@ const Gallery = freezeStringsObject({
 export default Object.freeze({
   Routes,
   Gallery,
+  Search,
   APIError,
   YupError,
   Home,
