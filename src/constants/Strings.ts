@@ -136,6 +136,70 @@ const WelcomeBack = freezeStringsObject({
   hintSuffix: I18n.t('welcomeBack:hintSuffix')
 });
 
+const AvaMitchell = freezeStringsObject({
+  initials: I18n.t('avaMitchell:initials'),
+  name: I18n.t('avaMitchell:name'),
+  email: I18n.t('avaMitchell:email'),
+  saved: I18n.t('avaMitchell:saved'),
+  savedCount: I18n.t('avaMitchell:savedCount'),
+  notifications: I18n.t('avaMitchell:notifications'),
+  notificationsHint: I18n.t('avaMitchell:notificationsHint'),
+  darkAppearance: I18n.t('avaMitchell:darkAppearance'),
+  logOut: I18n.t('avaMitchell:logOut'),
+  closeSheet: I18n.t('avaMitchell:closeSheet')
+});
+
+const ExperienceDetail = freezeStringsObject({
+  back: I18n.t('experienceDetail:back'),
+  save: I18n.t('experienceDetail:save'),
+  saved: I18n.t('experienceDetail:saved'),
+  durationLabel: I18n.t('experienceDetail:durationLabel'),
+  groupSizeLabel: I18n.t('experienceDetail:groupSizeLabel'),
+  groupSize: I18n.t('experienceDetail:groupSize'),
+  hours: I18n.t('experienceDetail:hours'),
+  aboutTitle: I18n.t('experienceDetail:aboutTitle'),
+  aboutBody: I18n.t('experienceDetail:aboutBody'),
+  includedTitle: I18n.t('experienceDetail:includedTitle'),
+  includedBody: I18n.t('experienceDetail:includedBody'),
+  meetingTitle: I18n.t('experienceDetail:meetingTitle'),
+  meetingBodyPrefix: I18n.t('experienceDetail:meetingBodyPrefix'),
+  meetingBodySuffix: I18n.t('experienceDetail:meetingBodySuffix'),
+  cancellationTitle: I18n.t('experienceDetail:cancellationTitle'),
+  cancellationFree: I18n.t('experienceDetail:cancellationFree'),
+  cancellationNone: I18n.t('experienceDetail:cancellationNone')
+});
+
+const BookBar = freezeStringsObject({
+  perPerson: I18n.t('bookBar:perPerson'),
+  bookNow: I18n.t('bookBar:bookNow')
+});
+
+const Explore = freezeStringsObject({
+  greeting: I18n.t('explore:greeting'),
+  searchPlaceholder: I18n.t('explore:searchPlaceholder'),
+  allId: I18n.t('explore:allId'),
+  adventure: I18n.t('explore:adventure'),
+  food: I18n.t('explore:food'),
+  nature: I18n.t('explore:nature'),
+  wellness: I18n.t('explore:wellness'),
+  featuredLabel: I18n.t('explore:featuredLabel'),
+  slideLabel: I18n.t('explore:slideLabel'),
+  sectionTitle: I18n.t('explore:sectionTitle'),
+  found: I18n.t('explore:found'),
+  saved: I18n.t('explore:saved'),
+  noMatchesTitle: I18n.t('explore:noMatchesTitle'),
+  noMatchesMessage: I18n.t('explore:noMatchesMessage'),
+  emptyTitle: I18n.t('explore:emptyTitle'),
+  emptyMessage: I18n.t('explore:emptyMessage'),
+  errorTitle: I18n.t('explore:errorTitle'),
+  errorMessage: I18n.t('explore:errorMessage'),
+  retry: I18n.t('explore:retry'),
+  loading: I18n.t('explore:loading'),
+  tabHome: I18n.t('explore:tabHome'),
+  tabProfile: I18n.t('explore:tabProfile'),
+  profileAvatar: I18n.t('explore:profileAvatar')
+});
+
 const Search = freezeStringsObject({
   searchLabel: I18n.t('search:searchLabel'),
   filtersLabel: I18n.t('search:filtersLabel')
@@ -151,7 +215,11 @@ export default Object.freeze({
   Routes,
   Gallery,
   Search,
+  Explore,
+  ExperienceDetail,
+  BookBar,
   WelcomeBack,
+  AvaMitchell,
   APIError,
   YupError,
   Home,
