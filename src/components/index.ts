@@ -18,3 +18,7 @@ export * from './tabbar';
 export * from './text';
 export * from './text-input';
 export * from './search';
+export * from './section-header';
+export * from './detail-nav';
+export * from './hero';
+export * from './experience-list';
