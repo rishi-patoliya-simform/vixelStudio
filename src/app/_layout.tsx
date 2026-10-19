@@ -2,28 +2,17 @@ import { DefaultTheme, ThemeProvider, type Theme } from '@react-navigation/nativ
 import * as Sentry from '@sentry/react-native';
 import { SplashScreen, Stack, useNavigationContainerRef } from 'expo-router';
 import React, { type FC } from 'react';
-import { LogBox, StatusBar, Text, TextInput } from 'react-native';
+import { LogBox, StatusBar } from 'react-native';
 import 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { AppEnvConst } from '../constants';
 import { useTheme } from '../hooks';
-import { AuthSelectors, persistor, store, useAppSelector } from '../redux';
+import { persistor, store } from '../redux';
 import { Colors } from '../theme';
 // Keep splash screen visible until auth state is rehydrated
 SplashScreen.preventAutoHideAsync();
-
-/**
- * Disable font scaling globally.
- */
-// @ts-ignore
-Text.defaultProps = Text.defaultProps || {};
-// @ts-ignore
-Text.defaultProps.allowFontScaling = false;
-// @ts-ignore
-TextInput.defaultProps = TextInput.defaultProps || {};
-// @ts-ignore
-TextInput.defaultProps.allowFontScaling = false;
 
 /**
  * Suppress noisy log warnings.
@@ -38,26 +27,19 @@ LogBox.ignoreLogs([
 
 /**
  * The RootNavigator Component
- * Defines the main navigation structure of the app with authentication guards.
- * Utilizes Stack.Protected to conditionally render protected and public route groups
- * based on the user's authentication state.
- * @returns {React.ReactElement} The guarded Stack navigator.
+ * Entry redirect plus the main group (WelcomeBack and its overlay routes).
+ * @returns {React.ReactElement} The root Stack navigator.
  */
-const RootNavigator: FC = (): React.ReactElement => {
-  const isLoggedIn = useAppSelector(AuthSelectors.getIsLoggedIn);
+const RootNavigator: FC = (): React.ReactElement => (
+  <Stack screenOptions={{ headerShown: false }}>
+    <Stack.Screen name="index" />
+    <Stack.Screen name="(main)" />
+  </Stack>
+);
 
-  return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Protected guard={isLoggedIn}>
-        <Stack.Screen name="(protected)" />
-      </Stack.Protected>
-      <Stack.Protected guard={!isLoggedIn}>
-        <Stack.Screen name="(public)" />
-      </Stack.Protected>
-    </Stack>
-  );
-};
+// Loaded lazily so production bundles do not need it; resolved once at module level.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { useReduxDevToolsExtension } = require('@react-navigation/devtools');
 
 /**
  * Initializes React Navigation Redux DevTools in development.
@@ -66,8 +48,6 @@ const RootNavigator: FC = (): React.ReactElement => {
 const NavigationDevTools: FC<{ navigationRef: ReturnType<typeof useNavigationContainerRef> }> = ({
   navigationRef
 }): null => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { useReduxDevToolsExtension } = require('@react-navigation/devtools');
   useReduxDevToolsExtension(navigationRef);
   return null;
 };
@@ -87,12 +67,12 @@ const ThemedNavigator: FC = (): React.ReactElement => {
     dark: isDark,
     colors: {
       ...DefaultTheme.colors,
-      primary: Colors[theme]?.black,
-      background: Colors[theme]?.white,
-      card: Colors[theme]?.white,
-      text: Colors[theme]?.black,
-      border: Colors[theme]?.black,
-      notification: Colors[theme]?.white
+      primary: Colors[theme]?.primary,
+      background: Colors[theme]?.background,
+      card: Colors[theme]?.surface,
+      text: Colors[theme]?.textPrimary,
+      border: Colors[theme]?.border,
+      notification: Colors[theme]?.primary
     }
   };
 
@@ -100,7 +80,7 @@ const ThemedNavigator: FC = (): React.ReactElement => {
     <ThemeProvider value={navTheme}>
       {AppEnvConst.isDevelopment && <NavigationDevTools navigationRef={navigationRef} />}
       <StatusBar
-        backgroundColor={Colors[theme]?.white}
+        backgroundColor={Colors[theme]?.background}
         barStyle={isDark ? 'light-content' : 'dark-content'}
       />
       <RootNavigator />
@@ -117,7 +97,9 @@ const RootLayout: FC = (): React.ReactElement => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <ThemedNavigator />
+        <KeyboardProvider>
+          <ThemedNavigator />
+        </KeyboardProvider>
       </PersistGate>
     </Provider>
   );

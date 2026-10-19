@@ -15,6 +15,7 @@ import {
 import axios, { type AxiosRequestConfig, type CancelTokenSource, type Method } from 'axios';
 import _ from 'lodash';
 import { Strings, AppEnvConst } from '../constants';
+import { installMockTransport } from '../mocks';
 import { formatString, getErrorResponse } from '../utils/CommonUtils';
 import { APIErrorType } from './APIConfigTypes';
 import { sentryCaptureAPIException } from './SentryConfig';
@@ -110,6 +111,11 @@ function apiConfig(baseURL: string): ApisauceInstance {
  */
 export const authorizedAPI: ApisauceInstance = apiConfig(AppEnvConst.apiUrl);
 export const unauthorizedAPI: ApisauceInstance = apiConfig(AppEnvConst.apiUrl);
+
+if (AppEnvConst.useMockApi) {
+  installMockTransport(authorizedAPI);
+  installMockTransport(unauthorizedAPI);
+}
 
 /**
  * Set the headers for the authorized API.

@@ -52,7 +52,19 @@ const defineConfig = ({ config }) => {
     plugins: [
       'expo-localization',
       'expo-asset',
-      'expo-font',
+      [
+        'expo-font',
+        {
+          fonts: [
+            './node_modules/@expo-google-fonts/figtree/400Regular/Figtree_400Regular.ttf',
+            './node_modules/@expo-google-fonts/figtree/600SemiBold/Figtree_600SemiBold.ttf',
+            './node_modules/@expo-google-fonts/figtree/700Bold/Figtree_700Bold.ttf',
+            './node_modules/@expo-google-fonts/figtree/800ExtraBold/Figtree_800ExtraBold.ttf',
+            './node_modules/@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf',
+            './node_modules/@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf'
+          ]
+        }
+      ],
       'expo-router',
       [
         'expo-build-properties',
@@ -76,7 +88,8 @@ const defineConfig = ({ config }) => {
       ['./withCustomSigning']
     ],
     experiments: {
-      typedRoutes: true
+      typedRoutes: true,
+      reactCompiler: true
     },
     extra: {
       eas: {

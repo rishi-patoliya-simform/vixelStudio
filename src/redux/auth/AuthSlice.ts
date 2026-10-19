@@ -10,16 +10,16 @@ import INITIAL_STATE, { type AuthStateType } from './AuthInitial';
 import type { ErrorResponse, UserResponse } from '../../types';
 
 /**
- * Creates an async thunk action creator that will dispatch actions to the reducer and will sign in the user.
- * @param {string} [typePrefix='auth/signin'] - The prefix for the thunk type.
+ * Creates an async thunk action creator that will dispatch actions to the reducer and will log in the user.
+ * @param {string} [typePrefix='auth/login'] - The prefix for the thunk type.
  * @param {Method} [method='post'] - Method - the HTTP method to use POST.
- * @param {string} [url='/login'] - The url of the signin endpoint.
+ * @param {string} [url='/auth/login'] - The url of the signin endpoint.
  * @param {ApisauceInstance} api - The unauthorizedAPI API instance to use.
  */
-const signinRequest = createAsyncThunkWithCancelToken<UserResponse>(
-  ToolkitAction.signin,
+const loginRequest = createAsyncThunkWithCancelToken<UserResponse>(
+  ToolkitAction.login,
   'POST',
-  APIConst.signin,
+  APIConst.login,
   unauthorizedAPI
 );
 
@@ -49,18 +49,18 @@ const authSlice = createSlice({
     logout: () => INITIAL_STATE
   },
   extraReducers: (builder: ActionReducerMapBuilder<AuthStateType>) => {
-    builder.addCase(signinRequest.pending, (state: Draft<AuthStateType>) => {
+    builder.addCase(loginRequest.pending, (state: Draft<AuthStateType>) => {
       state.isLoading = true;
     });
     builder.addCase(
-      signinRequest.fulfilled,
+      loginRequest.fulfilled,
       (state: Draft<AuthStateType>, action: PayloadAction<UserResponse>) => {
         state.isLoading = false;
         state.user = action.payload;
       }
     );
     builder.addCase(
-      signinRequest.rejected,
+      loginRequest.rejected,
       (state: Draft<AuthStateType>, action: PayloadAction<ErrorResponse | undefined>) => {
         state.isLoading = false;
         state.error = action.payload;
@@ -76,4 +76,4 @@ export const AuthReducer = authSlice.reducer;
  * Creates an object with all of the actions for the auth slice.
  * @returns {Object} - An object with all of the actions for the auth slice.
  */
-export const AuthActions = { ...authSlice.actions, signinRequest };
+export const AuthActions = { ...authSlice.actions, loginRequest };

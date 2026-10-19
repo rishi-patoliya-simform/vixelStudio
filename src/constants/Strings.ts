@@ -85,6 +85,35 @@ const Profile = freezeStringsObject({
   btnLogout: I18n.t('profile:btnLogout')
 });
 
+// #region Routes
+const Routes = freezeStringsObject({
+  avaMitchellSheet: I18n.t('routes:avaMitchellSheet'),
+  exploreModal: I18n.t('routes:exploreModal'),
+  foodModal: I18n.t('routes:foodModal'),
+  natureModal: I18n.t('routes:natureModal'),
+  welcomeBack: I18n.t('routes:welcomeBack')
+});
+// #endregion Routes
+
+/**
+ * Strings of the dev-only component gallery.
+ */
+const Gallery = freezeStringsObject({
+  text: I18n.t('gallery:text'),
+  sample: I18n.t('gallery:sample'),
+  icons: I18n.t('gallery:icons'),
+  states: I18n.t('gallery:states'),
+  emptyTitle: I18n.t('gallery:emptyTitle'),
+  emptyMessage: I18n.t('gallery:emptyMessage'),
+  errorTitle: I18n.t('gallery:errorTitle'),
+  errorMessage: I18n.t('gallery:errorMessage'),
+  retry: I18n.t('gallery:retry'),
+  loading: I18n.t('gallery:loading'),
+  skeleton: I18n.t('gallery:skeleton'),
+  pressable: I18n.t('gallery:pressable'),
+  pressMe: I18n.t('gallery:pressMe')
+});
+
 /**
  * Exporting all the strings in one object..
  * Separate string object like Home, Details & Auth etc...
@@ -92,6 +121,8 @@ const Profile = freezeStringsObject({
  * @type {Object.<string, Record<string, string>>}
  */
 export default Object.freeze({
+  Routes,
+  Gallery,
   APIError,
   YupError,
   Home,

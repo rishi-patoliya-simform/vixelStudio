@@ -1,5 +1,4 @@
 import _ from 'lodash';
-import { useCallback, useMemo } from 'react';
 import { useColorScheme, type ColorSchemeName } from 'react-native';
 import { useMMKVString } from 'react-native-mmkv';
 import { MMKVKeys } from '../constants';
@@ -24,27 +23,21 @@ const useTheme = <T>(
 } => {
   const theme: ColorSchemeName = useColorScheme();
   const [themeMode, setThemeMode] = useMMKVString(MMKVKeys.themeMode);
-  const currentThemeMode = useMemo<ThemeMode>(
-    () =>
-      (_.isEqual(themeMode ?? ThemeModeEnum.system, ThemeModeEnum.system)
-        ? (theme ?? ThemeModeEnum.light)
-        : themeMode) as ThemeMode,
-    [theme, themeMode]
-  );
-  const isDark = useMemo<boolean>(
-    () => currentThemeMode === ThemeModeEnum.dark,
-    [currentThemeMode]
-  );
-  const styles = useMemo<T>(
-    () => (styleSheetFn?.(currentThemeMode, isDark) ?? {}) as T,
-    [styleSheetFn, currentThemeMode, isDark]
-  );
-  const changeTheme = useCallback<(value: ThemeMode) => void>(
-    (value: ThemeMode) => {
-      setThemeMode(String(value));
-    },
-    [setThemeMode]
-  );
+  const currentThemeMode = (
+    _.isEqual(themeMode ?? ThemeModeEnum.system, ThemeModeEnum.system)
+      ? (theme ?? ThemeModeEnum.light)
+      : themeMode
+  ) as ThemeMode;
+  const isDark = currentThemeMode === ThemeModeEnum.dark;
+  const styles = (styleSheetFn?.(currentThemeMode, isDark) ?? {}) as T;
+  /**
+   * Stores the chosen theme mode.
+   * @param {ThemeMode} value - The theme mode to use.
+   * @returns {void}
+   */
+  const changeTheme = (value: ThemeMode) => {
+    setThemeMode(String(value));
+  };
   return { isDark, theme: currentThemeMode, styles, changeTheme };
 };
 export default useTheme;

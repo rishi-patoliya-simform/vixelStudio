@@ -1,7 +1,7 @@
 import debounce from 'lodash/debounce';
 import React from 'react';
-import { Pressable } from 'react-native';
 import { useTheme } from '../../hooks';
+import { Pressable } from '../pressable';
 import { Spinner } from '../spinner';
 import { Text } from '../text';
 import {

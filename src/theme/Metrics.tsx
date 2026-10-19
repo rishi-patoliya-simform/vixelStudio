@@ -61,4 +61,53 @@ const globalMetrics: GlobalMetricsType = {
   isWeb: Platform.OS === 'web'
 };
 
-export { globalMetrics, scale, width, height };
+/**
+ * Spacing scale of the design. Keys are the pixel value in the mockup, values are scaled to the device.
+ * @type {Record<string, number>}
+ */
+const spacing = {
+  s1: scale(1),
+  s2: scale(2),
+  s3: scale(3),
+  s4: scale(4),
+  s6: scale(6),
+  s7: scale(7),
+  s8: scale(8),
+  s10: scale(10),
+  s11: scale(11),
+  s12: scale(12),
+  s14: scale(14),
+  s16: scale(16),
+  s18: scale(18),
+  s20: scale(20),
+  s22: scale(22),
+  s23: scale(23),
+  s24: scale(24),
+  s28: scale(28),
+  s30: scale(30),
+  s32: scale(32),
+  s36: scale(36),
+  s52: scale(52),
+  s56: scale(56),
+  s74: scale(74)
+} as const;
+
+/**
+ * Corner radius scale of the design. Keys are the pixel value in the mockup, values are scaled.
+ * @type {Record<string, number>}
+ */
+const radii = {
+  r3: scale(3),
+  r4: scale(4),
+  r11: scale(11),
+  r15: scale(15),
+  r16: scale(16),
+  r20: scale(20),
+  r22: scale(22),
+  r24: scale(24),
+  r28: scale(28),
+  r47: scale(47),
+  full: 999
+} as const;
+
+export { globalMetrics, radii, scale, spacing, width, height };

@@ -52,5 +52,27 @@
   "profile": {
     "title": "Profile",
     "btnLogout": "Logout"
+  },
+  "routes": {
+    "avaMitchellSheet": "Ava Mitchell",
+    "exploreModal": "Explore",
+    "foodModal": "Food",
+    "natureModal": "Nature",
+    "welcomeBack": "Welcome back"
+  },
+  "gallery": {
+    "text": "Text",
+    "sample": "The quick brown fox",
+    "icons": "Icons",
+    "states": "States",
+    "emptyTitle": "Nothing here yet",
+    "emptyMessage": "Items you add will show up here.",
+    "errorTitle": "Something went wrong",
+    "errorMessage": "Please try again.",
+    "retry": "Try again",
+    "loading": "Loading",
+    "skeleton": "Skeleton",
+    "pressable": "Pressable",
+    "pressMe": "Press me"
   }
 }

@@ -82,13 +82,19 @@ jest.mock('expo-router', () => ({
   useSegments: jest.fn(() => []),
   usePathname: jest.fn(() => '/'),
   Redirect: jest.fn(() => null),
-  Stack: Object.assign(jest.fn(({ children }) => children), {
-    Screen: jest.fn(() => null),
-    Protected: jest.fn(({ children }) => children)
-  }),
-  Tabs: Object.assign(jest.fn(({ children }) => children), {
-    Screen: jest.fn(() => null)
-  }),
+  Stack: Object.assign(
+    jest.fn(({ children }) => children),
+    {
+      Screen: jest.fn(() => null),
+      Protected: jest.fn(({ children }) => children)
+    }
+  ),
+  Tabs: Object.assign(
+    jest.fn(({ children }) => children),
+    {
+      Screen: jest.fn(() => null)
+    }
+  ),
   Slot: jest.fn(({ children }) => children),
   Link: jest.fn(({ children }) => children),
   SplashScreen: {
@@ -222,3 +228,8 @@ jest.mock('axios', () => {
 //     }
 //   };
 // });
+
+jest.mock('react-native-keyboard-controller', () => ({
+  ...require('react-native-keyboard-controller/jest'),
+  KeyboardProvider: ({ children }: any) => children
+}));

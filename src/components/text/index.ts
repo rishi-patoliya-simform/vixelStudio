@@ -1,2 +1,2 @@
 export { default as Text } from './Text';
-export type { TextProps, TextVariant } from './TextTypes';
+export type { TextProps, TextRef, TextVariant } from './TextTypes';

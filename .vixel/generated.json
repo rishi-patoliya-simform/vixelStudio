@@ -1,0 +1,92 @@
+{
+  "files": {
+    "src/app/(main)/_layout.tsx": {
+      "sha": "06811ffca87318a5da28659c9b487bccb32a3724318e00ad22471f62f9e079ca",
+      "kind": "generated"
+    },
+    "src/app/(main)/ava-mitchell-sheet.tsx": {
+      "sha": "fde0af9cc71d4a01817588608a4287157abf364beaa6394632c4332136c031c3",
+      "kind": "generated"
+    },
+    "src/app/(main)/explore-modal.tsx": {
+      "sha": "5250ed0d67ebdb38a63425632f6057a5aa71f2cc44ae4f221980e6f791240fa5",
+      "kind": "generated"
+    },
+    "src/app/(main)/food-modal.tsx": {
+      "sha": "9109d380f7cf7e0231018f6c7eca2b17e0384691c49a332f70d49adb95fcc5dd",
+      "kind": "generated"
+    },
+    "src/app/(main)/nature-modal.tsx": {
+      "sha": "9cae948d2a9fc285f8c6e461209e46cf5245674a1ac44290ff0f26ab81c40f9d",
+      "kind": "generated"
+    },
+    "src/app/(main)/welcome-back.tsx": {
+      "sha": "28434b981d25a12648d155e94998cdacdfcf16bebff099e5a4ad379a5d25a3c2",
+      "kind": "generated"
+    },
+    "src/modules/common/ava-mitchell-sheet/AvaMitchellSheetScreen.tsx": {
+      "sha": "f73529e34176135deac51adc234acbd3a854c8ce91ec6841bcdc88063c0be8f2",
+      "kind": "placeholder"
+    },
+    "src/modules/common/ava-mitchell-sheet/AvaMitchellSheetStyles.ts": {
+      "sha": "2401c52b45cf62aaa27845c3a1e7870ce8cd027ce782b3d9401772df539d48b5",
+      "kind": "placeholder"
+    },
+    "src/modules/common/ava-mitchell-sheet/index.ts": {
+      "sha": "655b63431ea885299b512276192cf8a4e56d533b19a712350bb08c4e149a052b",
+      "kind": "placeholder"
+    },
+    "src/modules/common/explore-modal/ExploreModalScreen.tsx": {
+      "sha": "f51a1d900b882644ee521db747c1cbe419d339712ea523d5d3dc3439d1d29a4e",
+      "kind": "placeholder"
+    },
+    "src/modules/common/explore-modal/ExploreModalStyles.ts": {
+      "sha": "491aa771e2ca77bc6350d766dedc492dd5ac2e0fd8539e573fe63726b1d04d74",
+      "kind": "placeholder"
+    },
+    "src/modules/common/explore-modal/index.ts": {
+      "sha": "9900402aeb0c28ba973e338e5f2aab8ee97f453c02de427113d29036f6347098",
+      "kind": "placeholder"
+    },
+    "src/modules/common/food-modal/FoodModalScreen.tsx": {
+      "sha": "9619cb50f51d9fc2948c5fccde6adca4173ffa349d14ff463864d28218c02a95",
+      "kind": "placeholder"
+    },
+    "src/modules/common/food-modal/FoodModalStyles.ts": {
+      "sha": "741e040e3c5e946c92f8e40818f1a083fc70df922e1c1863cfa2e60182247fad",
+      "kind": "placeholder"
+    },
+    "src/modules/common/food-modal/index.ts": {
+      "sha": "b7703446eef295d2de4a8154c62aa338b680fa9bbbde9edaf5185b766d47d187",
+      "kind": "placeholder"
+    },
+    "src/modules/common/index.ts": {
+      "sha": "363fe7dc966aefd1ab0fd8cf69468dce334051d41cd74d12a0a40a9045c89cba",
+      "kind": "generated"
+    },
+    "src/modules/common/nature-modal/index.ts": {
+      "sha": "8ecb8c4d2a3cd25d55280926087d93b32fe88f6fdfb37933ab2d0c31ec19c199",
+      "kind": "placeholder"
+    },
+    "src/modules/common/nature-modal/NatureModalScreen.tsx": {
+      "sha": "d2bc05add8c8d368dacf937c016773a07bebb324363e8d0d35865c08ccfda986",
+      "kind": "placeholder"
+    },
+    "src/modules/common/nature-modal/NatureModalStyles.ts": {
+      "sha": "ac4d25045cc10b4e759df25cc799d559911fa5cee39ae573b620ca845608a4db",
+      "kind": "placeholder"
+    },
+    "src/modules/common/welcome-back/index.ts": {
+      "sha": "9f3e0ccdb8c074f9c8ea93e30e4dd0e9bfdd410098ab1b48ed9e10585b51c473",
+      "kind": "placeholder"
+    },
+    "src/modules/common/welcome-back/WelcomeBackScreen.tsx": {
+      "sha": "8e45eb1ba4c93a82420a7964eb7583b012e137ba85dd4b257cd2a2fd5e451410",
+      "kind": "placeholder"
+    },
+    "src/modules/common/welcome-back/WelcomeBackStyles.ts": {
+      "sha": "8a150ac5bc592d5c6e6f309a036c13d64a0690c7a09de8bbd6c2cc18c3bc2ef3",
+      "kind": "placeholder"
+    }
+  }
+}

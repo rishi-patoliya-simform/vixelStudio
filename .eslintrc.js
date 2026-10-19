@@ -222,10 +222,50 @@ module.exports = {
     ],
     'react/jsx-pascal-case': ERROR,
     'react/no-children-prop': OFF,
+    // app-wide primitives live in src/components wrappers
+    '@typescript-eslint/no-restricted-imports': [
+      ERROR,
+      {
+        paths: [
+          {
+            name: 'react-native',
+            importNames: [
+              'Text',
+              'TextInput',
+              'Pressable',
+              'TouchableOpacity',
+              'TouchableHighlight',
+              'TouchableWithoutFeedback',
+              'TouchableNativeFeedback',
+              'FlatList',
+              'SectionList',
+              'Image',
+              'ScrollView'
+            ],
+            message:
+              'Use the wrappers from src/components (Text, Pressable, List, Image, ScrollView, TextInput).',
+            allowTypeImports: true
+          }
+        ]
+      }
+    ],
     // react-native specific rules
     'react-native/no-unused-styles': ERROR,
     'react-native/no-inline-styles': ERROR,
     'react-native/no-color-literals': ERROR,
     'react-native/no-raw-text': ERROR
-  }
+  },
+  overrides: [
+    {
+      files: [
+        'src/components/text/**',
+        'src/components/text-input/**',
+        'src/components/pressable/**',
+        'src/components/list/**',
+        'src/components/image/**',
+        'src/components/scroll-view/**'
+      ],
+      rules: { '@typescript-eslint/no-restricted-imports': OFF }
+    }
+  ]
 };

@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useHeaderHeight, useStatusBarHeight, useTheme } from '../../hooks';
+import { Text } from '../text';
 import styleSheet from './CustomHeaderStyles';
 import { defaultProps, type CustomHeaderPropsType } from './CustomHeaderTypes';
 

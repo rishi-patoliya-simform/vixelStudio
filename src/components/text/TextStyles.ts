@@ -7,16 +7,16 @@ import { Colors, scale, type ThemeMode } from '../../theme';
  */
 export const fontWeightStyles = StyleSheet.create({
   bold: {
-    fontFamily: Fonts.bold
+    fontFamily: Fonts.figtree.bold
   },
   medium: {
-    fontFamily: Fonts.medium
+    fontFamily: Fonts.figtree.semiBold
   },
   regular: {
-    fontFamily: Fonts.regular
+    fontFamily: Fonts.figtree.regular
   },
   semiBold: {
-    fontFamily: Fonts.semiBold
+    fontFamily: Fonts.figtree.semiBold
   }
 });
 

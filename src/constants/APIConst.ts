@@ -3,5 +3,5 @@
  * @type {Object}
  */
 export default Object.freeze({
-  signin: '/login'
+  login: '/auth/login'
 });

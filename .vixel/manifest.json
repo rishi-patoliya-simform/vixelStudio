@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "revision_id": 2,
+  "updated_at": "2026-10-19T09:23:54.151Z",
+  "items": {
+    "asset:acc-h": {
+      "kind": "asset",
+      "name": "acc-h",
+      "value": "c1252c2ed581992a03f49ccb14701b18974ee09a83111131e43e0d5c7d186995"
+    },
+    "asset:back": {
+      "kind": "asset",
+      "name": "back",
+      "value": "664f93e422971812c6720e36dafea23937175a44efeeaaa5946363f654d3f4cd"
+    },
+    "asset:filters": {
+      "kind": "asset",
+      "name": "filters",
+      "value": "119667e33018dceb9f5680c2e8fbb3b9e105b7618487bae70eaa2468da66f110"
+    },
+    "asset:hide-password": {
+      "kind": "asset",
+      "name": "hide-password",
+      "value": "5a0f40464c2fa9c250182197f1fe14acff46d59c3260106331eda3e10e641c2d"
+    },
+    "asset:input": {
+      "kind": "asset",
+      "name": "input",
+      "value": "3b3417dca54ffab14e4f932a5bef637f76d6dce482c09033837eb826b296ad6c"
+    },
+    "asset:input-2": {
+      "kind": "asset",
+      "name": "input-2",
+      "value": "ee93480b5492b15c50f79a659f300bb6531907f54194c220e26bc8266f6f255e"
+    },
+    "asset:input-3": {
+      "kind": "asset",
+      "name": "input-3",
+      "value": "da218d636066ca0e1c2ea321052535ec61d2a21b75ba52eedff07932736045d6"
+    },
+    "asset:mark": {
+      "kind": "asset",
+      "name": "mark",
+      "value": "c45720d84a4967fecb8242cb1d7f11c05da713049963c8c77edac849535f04a4"
+    },
+    "asset:ri": {
+      "kind": "asset",
+      "name": "ri",
+      "value": "6899efb60c8a1e3cd6c2d6593e4da5a854d0d54a23cfc9a3b0db8d34312a707a"
+    },
+    "asset:ri-2": {
+      "kind": "asset",
+      "name": "ri-2",
+      "value": "42e64f813ba6d6e9247e06f946a3f7e765e43f24e54e0fd4cf29038d85f31b9a"
+    },
+    "asset:save": {
+      "kind": "asset",
+      "name": "save",
+      "value": "beebe7a3e7a4d5593973a43a83a3f910820d156dc097fbd23831b914d4f589ff"
+    },
+    "asset:show-password": {
+      "kind": "asset",
+      "name": "show-password",
+      "value": "157f06d7158822656a8bd4c3e25866fbef5c3585f3d96e21878e7829fd941c19"
+    },
+    "asset:tab": {
+      "kind": "asset",
+      "name": "tab",
+      "value": "a6bfb75439a0041464d7e89ae0b41424825c11d3ba4889b0093853e4760b48f9"
+    },
+    "asset:tab-2": {
+      "kind": "asset",
+      "name": "tab-2",
+      "value": "a6ea966a66fe7bf2951899eea67b571dec275f80f850b180aa325c59e63824f3"
+    },
+    "route:initial": {
+      "kind": "route",
+      "name": "WelcomeBack",
+      "value": "stack|screen|"
+    },
+    "route:initial~overlay:ava-mitchell": {
+      "kind": "route",
+      "name": "AvaMitchellSheet",
+      "value": "modal|sheet|"
+    },
+    "route:initial~overlay:explore": {
+      "kind": "route",
+      "name": "ExploreModal",
+      "value": "modal|modal|"
+    },
+    "route:initial~overlay:food": {
+      "kind": "route",
+      "name": "FoodModal",
+      "value": "modal|modal|"
+    },
+    "route:initial~overlay:nature": {
+      "kind": "route",
+      "name": "NatureModal",
+      "value": "modal|modal|"
+    },
+    "token:border/--border": {
+      "kind": "token",
+      "name": "borders.border"
+    },
+    "token:border/1|solid|#1E3940": {
+      "kind": "token",
+      "name": "borders.b1e3940"
+    },
+    "token:border/2|solid|#FFFFFF": {
+      "kind": "token",
+      "name": "borders.surface2"
+    },
+    "token:color/--bg": {
+      "kind": "token",
+      "name": "colors.background",
+      "value": "\"#EEF3F4\""
+    },
+    "token:color/--border": {
+      "kind": "token",
+      "name": "colors.border",
+      "value": "\"#DAE4E7\""
+    },
+    "token:color/--danger": {
+      "kind": "token",
+      "name": "colors.danger",
+      "value": "\"#D23F45\""
+    },
+    "token:color/--primary": {
+      "kind": "token",
+      "name": "colors.primary",
+      "value": "\"#0A6E7F\""
+    },
+    "token:color/--primary-soft": {
+      "kind": "token",
+      "name": "colors.primarySoft",
+      "value": "\"#D8EEF1\""
+    },
+    "token:color/--sun": {
+      "kind": "token",
+      "name": "colors.sun",
+      "value": "\"#FFB53D\""
+    },
+    "token:color/--surface": {
+      "kind": "token",
+      "name": "colors.surface",
+      "value": "\"#FFFFFF\""
+    },
+    "token:color/--surface-2": {
+      "kind": "token",
+      "name": "colors.surface2",
+      "value": "\"#E2EAEC\""
+    },
+    "token:color/--text": {
+      "kind": "token",
+      "name": "colors.textPrimary",
+      "value": "\"#0F2A33\""
+    },
+    "token:color/--text-2": {
+      "kind": "token",
+      "name": "colors.textSecondary",
+      "value": "\"#4B626A\""
+    },
+    "token:color/--text-3": {
+      "kind": "token",
+      "name": "colors.textMuted",
+      "value": "\"#8197A0\""
+    },
+    "token:color/#000000": {
+      "kind": "token",
+      "name": "colors.pureBlack",
+      "value": "\"#000000\""
+    },
+    "token:color/#0000008C": {
+      "kind": "token",
+      "name": "colors.photoScrim",
+      "value": "\"#0000008C\""
+    },
+    "token:color/#0369A1": {
+      "kind": "token",
+      "name": "colors.gradientBlue",
+      "value": "\"#0369A1\""
+    },
+    "token:color/#08171B": {
+      "kind": "token",
+      "name": "colors.backgroundDark",
+      "value": "\"#08171B\""
+    },
+    "token:color/#0E7490": {
+      "kind": "token",
+      "name": "colors.gradientTealDeep",
+      "value": "\"#0E7490\""
+    },
+    "token:color/#10252B": {
+      "kind": "token",
+      "name": "colors.surfaceDark",
+      "value": "\"#10252B\""
+    },
+    "token:color/#123B43": {
+      "kind": "token",
+      "name": "colors.primarySoftDark",
+      "value": "\"#123B43\""
+    },
+    "token:color/#1E3940": {
+      "kind": "token",
+      "name": "colors.borderDark",
+      "value": "\"#1E3940\""
+    },
+    "token:color/#3BB4C6": {
+      "kind": "token",
+      "name": "colors.primaryDark",
+      "value": "\"#3BB4C6\""
+    },
+    "token:color/#56C1CF": {
+      "kind": "token",
+      "name": "colors.gradientTealLight",
+      "value": "\"#56C1CF\""
+    },
+    "token:color/#6C8890": {
+      "kind": "token",
+      "name": "colors.textMutedDark",
+      "value": "\"#6C8890\""
+    },
+    "token:color/#7C2D12": {
+      "kind": "token",
+      "name": "colors.gradientMaroon",
+      "value": "\"#7C2D12\""
+    },
+    "token:color/#7DD3FC": {
+      "kind": "token",
+      "name": "colors.gradientSky",
+      "value": "\"#7DD3FC\""
+    },
+    "token:color/#A2B8BE": {
+      "kind": "token",
+      "name": "colors.textSecondaryDark",
+      "value": "\"#A2B8BE\""
+    },
+    "token:color/#A5F3FC": {
+      "kind": "token",
+      "name": "colors.gradientAqua",
+      "value": "\"#A5F3FC\""
+    },
+    "token:color/#C2410C": {
+      "kind": "token",
+      "name": "colors.gradientRust",
+      "value": "\"#C2410C\""
+    },
+    "token:color/#E5F0F2": {
+      "kind": "token",
+      "name": "colors.textPrimaryDark",
+      "value": "\"#E5F0F2\""
+    },
+    "token:color/#F43F5E": {
+      "kind": "token",
+      "name": "colors.gradientRose",
+      "value": "\"#F43F5E\""
+    },
+    "token:color/#F6A355": {
+      "kind": "token",
+      "name": "colors.gradientPeach",
+      "value": "\"#F6A355\""
+    },
+    "token:color/#FDBA74": {
+      "kind": "token",
+      "name": "colors.gradientAmber",
+      "value": "\"#FDBA74\""
+    },
+    "token:color/#FFFFFFE6": {
+      "kind": "token",
+      "name": "colors.glass",
+      "value": "\"#FFFFFFE6\""
+    },
+    "token:radius/11": {
+      "kind": "token",
+      "name": "radii.r11",
+      "value": "11"
+    },
+    "token:radius/15": {
+      "kind": "token",
+      "name": "radii.r15",
+      "value": "15"
+    },
+    "token:radius/16": {
+      "kind": "token",
+      "name": "radii.r16",
+      "value": "16"
+    },
+    "token:radius/20": {
+      "kind": "token",
+      "name": "radii.r20",
+      "value": "20"
+    },
+    "token:radius/22": {
+      "kind": "token",
+      "name": "radii.r22",
+      "value": "22"
+    },
+    "token:radius/24": {
+      "kind": "token",
+      "name": "radii.r24",
+      "value": "24"
+    },
+    "token:radius/28": {
+      "kind": "token",
+      "name": "radii.r28",
+      "value": "28"
+    },
+    "token:radius/3": {
+      "kind": "token",
+      "name": "radii.r3",
+      "value": "3"
+    },
+    "token:radius/4": {
+      "kind": "token",
+      "name": "radii.r4",
+      "value": "4"
+    },
+    "token:radius/47": {
+      "kind": "token",
+      "name": "radii.r47",
+      "value": "47"
+    },
+    "token:radius/999": {
+      "kind": "token",
+      "name": "radii.full",
+      "value": "999"
+    },
+    "token:shadow/--sh": {
+      "kind": "token",
+      "name": "shadows.sh",
+      "value": "{\"shadowColor\":\"#0F2A33\",\"shadowOpacity\":0.059,\"shadowOffset\":{\"width\":0,\"height\":1},\"shadowRadius\":1,\"elevation\":2}"
+    },
+    "token:shadow/rgb(218, 228, 231) 0px -1px 0px 0px": {
+      "kind": "token",
+      "name": "shadows.s4",
+      "value": "{\"shadowColor\":\"#DAE4E7\",\"shadowOpacity\":1,\"shadowOffset\":{\"width\":0,\"height\":-1},\"shadowRadius\":0.5,\"elevation\":2}"
+    },
+    "token:shadow/rgb(30, 57, 64) 0px -1px 0px 0px": {
+      "kind": "token",
+      "name": "shadows.s6",
+      "value": "{\"shadowColor\":\"#1E3940\",\"shadowOpacity\":1,\"shadowOffset\":{\"width\":0,\"height\":-1},\"shadowRadius\":0.5,\"elevation\":2}"
+    },
+    "token:shadow/rgba(0, 0, 0, 0.12) 0px 4px 14px 0px": {
+      "kind": "token",
+      "name": "shadows.s3",
+      "value": "{\"shadowColor\":\"#000000\",\"shadowOpacity\":0.122,\"shadowOffset\":{\"width\":0,\"height\":4},\"shadowRadius\":7,\"elevation\":11}"
+    },
+    "token:shadow/rgba(0, 0, 0, 0.2) 0px 2px 6px 0px": {
+      "kind": "token",
+      "name": "shadows.s5",
+      "value": "{\"shadowColor\":\"#000000\",\"shadowOpacity\":0.2,\"shadowOffset\":{\"width\":0,\"height\":2},\"shadowRadius\":3,\"elevation\":5}"
+    },
+    "token:spacing/1": {
+      "kind": "token",
+      "name": "spacing.s1",
+      "value": "1"
+    },
+    "token:spacing/10": {
+      "kind": "token",
+      "name": "spacing.s10",
+      "value": "10"
+    },
+    "token:spacing/11": {
+      "kind": "token",
+      "name": "spacing.s11",
+      "value": "11"
+    },
+    "token:spacing/12": {
+      "kind": "token",
+      "name": "spacing.s12",
+      "value": "12"
+    },
+    "token:spacing/14": {
+      "kind": "token",
+      "name": "spacing.s14",
+      "value": "14"
+    },
+    "token:spacing/16": {
+      "kind": "token",
+      "name": "spacing.s16",
+      "value": "16"
+    },
+    "token:spacing/18": {
+      "kind": "token",
+      "name": "spacing.s18",
+      "value": "18"
+    },
+    "token:spacing/2": {
+      "kind": "token",
+      "name": "spacing.s2",
+      "value": "2"
+    },
+    "token:spacing/20": {
+      "kind": "token",
+      "name": "spacing.s20",
+      "value": "20"
+    },
+    "token:spacing/22": {
+      "kind": "token",
+      "name": "spacing.s22",
+      "value": "22"
+    },
+    "token:spacing/23": {
+      "kind": "token",
+      "name": "spacing.s23",
+      "value": "23"
+    },
+    "token:spacing/24": {
+      "kind": "token",
+      "name": "spacing.s24",
+      "value": "24"
+    },
+    "token:spacing/28": {
+      "kind": "token",
+      "name": "spacing.s28",
+      "value": "28"
+    },
+    "token:spacing/3": {
+      "kind": "token",
+      "name": "spacing.s3",
+      "value": "3"
+    },
+    "token:spacing/30": {
+      "kind": "token",
+      "name": "spacing.s30",
+      "value": "30"
+    },
+    "token:spacing/32": {
+      "kind": "token",
+      "name": "spacing.s32",
+      "value": "32"
+    },
+    "token:spacing/36": {
+      "kind": "token",
+      "name": "spacing.s36",
+      "value": "36"
+    },
+    "token:spacing/4": {
+      "kind": "token",
+      "name": "spacing.s4",
+      "value": "4"
+    },
+    "token:spacing/52": {
+      "kind": "token",
+      "name": "spacing.s52",
+      "value": "52"
+    },
+    "token:spacing/56": {
+      "kind": "token",
+      "name": "spacing.s56",
+      "value": "56"
+    },
+    "token:spacing/6": {
+      "kind": "token",
+      "name": "spacing.s6",
+      "value": "6"
+    },
+    "token:spacing/7": {
+      "kind": "token",
+      "name": "spacing.s7",
+      "value": "7"
+    },
+    "token:spacing/74": {
+      "kind": "token",
+      "name": "spacing.s74",
+      "value": "74"
+    },
+    "token:spacing/8": {
+      "kind": "token",
+      "name": "spacing.s8",
+      "value": "8"
+    },
+    "token:typography/Bricolage Grotesque|20|700|21|-0.5": {
+      "kind": "token",
+      "name": "typography.heading20Tight",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":20,\"fontWeight\":\"700\",\"lineHeight\":21,\"letterSpacing\":-0.5}"
+    },
+    "token:typography/Bricolage Grotesque|20|700|normal|0": {
+      "kind": "token",
+      "name": "typography.heading20",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":20,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Bricolage Grotesque|20|900|23|0": {
+      "kind": "token",
+      "name": "typography.heading20Black",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":20,\"fontWeight\":\"900\",\"lineHeight\":23}"
+    },
+    "token:typography/Bricolage Grotesque|22|700|normal|0": {
+      "kind": "token",
+      "name": "typography.heading22",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":22,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Bricolage Grotesque|24|700|25.2|-0.6": {
+      "kind": "token",
+      "name": "typography.heading24",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":24,\"fontWeight\":\"700\",\"lineHeight\":25.2,\"letterSpacing\":-0.6}"
+    },
+    "token:typography/Bricolage Grotesque|25|700|26.25|-0.62": {
+      "kind": "token",
+      "name": "typography.heading25",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":25,\"fontWeight\":\"700\",\"lineHeight\":26.25,\"letterSpacing\":-0.62}"
+    },
+    "token:typography/Bricolage Grotesque|28|700|29.4|-0.7": {
+      "kind": "token",
+      "name": "typography.heading28",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":28,\"fontWeight\":\"700\",\"lineHeight\":29.4,\"letterSpacing\":-0.7}"
+    },
+    "token:typography/Bricolage Grotesque|34|700|35.7|-0.85": {
+      "kind": "token",
+      "name": "typography.heading34",
+      "value": "{\"fontFamily\":\"Bricolage Grotesque\",\"fontSize\":34,\"fontWeight\":\"700\",\"lineHeight\":35.7,\"letterSpacing\":-0.85}"
+    },
+    "token:typography/Figtree|11|700|normal|0": {
+      "kind": "token",
+      "name": "typography.caption11Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":11,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|12.5|700|normal|0": {
+      "kind": "token",
+      "name": "typography.caption125Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":12.5,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|12|600|normal|0": {
+      "kind": "token",
+      "name": "typography.caption12Semi",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":12,\"fontWeight\":\"600\"}"
+    },
+    "token:typography/Figtree|13.5|600|normal|0": {
+      "kind": "token",
+      "name": "typography.caption135Semi",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":13.5,\"fontWeight\":\"600\"}"
+    },
+    "token:typography/Figtree|13.5|700|normal|0": {
+      "kind": "token",
+      "name": "typography.caption135Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":13.5,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|13|400|normal|0": {
+      "kind": "token",
+      "name": "typography.body13",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":13,\"fontWeight\":\"400\"}"
+    },
+    "token:typography/Figtree|13|600|normal|0": {
+      "kind": "token",
+      "name": "typography.body13Semi",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":13,\"fontWeight\":\"600\"}"
+    },
+    "token:typography/Figtree|13|700|18.85|0": {
+      "kind": "token",
+      "name": "typography.body13Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":13,\"fontWeight\":\"700\",\"lineHeight\":18.85}"
+    },
+    "token:typography/Figtree|14.5|400|22.48|0": {
+      "kind": "token",
+      "name": "typography.body145Relaxed",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":14.5,\"fontWeight\":\"400\",\"lineHeight\":22.48}"
+    },
+    "token:typography/Figtree|14|600|normal|0": {
+      "kind": "token",
+      "name": "typography.label14Semi",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":14,\"fontWeight\":\"600\"}"
+    },
+    "token:typography/Figtree|14|700|normal|0": {
+      "kind": "token",
+      "name": "typography.label14Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":14,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|15.5|700|normal|0": {
+      "kind": "token",
+      "name": "typography.button",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":15.5,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|15|700|18.75|0": {
+      "kind": "token",
+      "name": "typography.label15BoldSnug",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":15,\"fontWeight\":\"700\",\"lineHeight\":18.75}"
+    },
+    "token:typography/Figtree|15|700|normal|0": {
+      "kind": "token",
+      "name": "typography.label15Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":15,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|16|400|25.6|0": {
+      "kind": "token",
+      "name": "typography.body16Relaxed",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":16,\"fontWeight\":\"400\",\"lineHeight\":25.6}"
+    },
+    "token:typography/Figtree|16|400|normal|0": {
+      "kind": "token",
+      "name": "typography.body16",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":16,\"fontWeight\":\"400\"}"
+    },
+    "token:typography/Figtree|16|700|normal|0": {
+      "kind": "token",
+      "name": "typography.label16Bold",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":16,\"fontWeight\":\"700\"}"
+    },
+    "token:typography/Figtree|16|800|normal|0": {
+      "kind": "token",
+      "name": "typography.label16Heavy",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":16,\"fontWeight\":\"800\"}"
+    },
+    "token:typography/Figtree|30|800|normal|0": {
+      "kind": "token",
+      "name": "typography.numeral30",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":30,\"fontWeight\":\"800\"}"
+    },
+    "token:typography/Figtree|34|400|normal|0": {
+      "kind": "token",
+      "name": "typography.emoji34",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":34,\"fontWeight\":\"400\"}"
+    },
+    "token:typography/Figtree|56|400|normal|0": {
+      "kind": "token",
+      "name": "typography.emoji56",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":56,\"fontWeight\":\"400\"}"
+    },
+    "token:typography/Figtree|96|400|normal|0": {
+      "kind": "token",
+      "name": "typography.emoji96",
+      "value": "{\"fontFamily\":\"Figtree\",\"fontSize\":96,\"fontWeight\":\"400\"}"
+    }
+  }
+}
