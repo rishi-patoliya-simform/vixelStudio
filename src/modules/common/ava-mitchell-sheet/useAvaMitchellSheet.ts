@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Animated, BackHandler, Easing, PanResponder } from 'react-native';
+import { ROUTES } from '../../../constants';
 import { useTheme } from '../../../hooks';
+import { AuthActions, useAppDispatch } from '../../../redux';
 import { height, ThemeModeEnum } from '../../../theme';
-import { navigateBack, navigatePop } from '../../../utils';
+import { navigateBack, navigateWithReset } from '../../../utils';
 import type { UseAvaMitchellSheetResult } from './AvaMitchellSheetTypes';
 
 const SLIDE_MS = 280;
@@ -29,6 +31,7 @@ const slideTo = (value: Animated.Value, toValue: number, onDone?: () => void) =>
  * @returns {UseAvaMitchellSheetResult} State, handlers and animated values for the screen.
  */
 const useAvaMitchellSheet = (): UseAvaMitchellSheetResult => {
+  const dispatch = useAppDispatch();
   const { isDark, changeTheme } = useTheme();
   const [isNotificationsOn, setIsNotificationsOn] = useState(true);
   const [translateY] = useState(() => new Animated.Value(height));
@@ -68,7 +71,11 @@ const useAvaMitchellSheet = (): UseAvaMitchellSheetResult => {
     extrapolate: 'clamp'
   });
 
-  const logOut = () => navigatePop(1, true);
+  // clears the auth state, slides the sheet down, then resets the stack to WelcomeBack
+  const logOut = () => {
+    dispatch(AuthActions.logout());
+    slideTo(translateY, height, () => navigateWithReset(ROUTES.WelcomeBack));
+  };
 
   const toggleDarkAppearance = () => changeTheme(isDark ? ThemeModeEnum.light : ThemeModeEnum.dark);
 
