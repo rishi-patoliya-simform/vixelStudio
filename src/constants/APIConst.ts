@@ -3,5 +3,6 @@
  * @type {Object}
  */
 export default Object.freeze({
-  login: '/auth/login'
+  login: '/auth/login',
+  experiences: '/experiences'
 });

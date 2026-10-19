@@ -23,6 +23,8 @@ const Search: React.FC<SearchProps> = (props) => {
     onFiltersPress,
     placeholder,
     customStyle,
+    inputTestID,
+    filtersTestID,
     testID = SearchDefaultProps.testID!,
     accessibilityLabel = Strings.Search.searchLabel,
     filtersAccessibilityLabel = Strings.Search.filtersLabel
@@ -43,7 +45,7 @@ const Search: React.FC<SearchProps> = (props) => {
           inputMode="search"
           autoCorrect={false}
           accessibilityLabel={accessibilityLabel}
-          testID={`${testID}.input`}
+          testID={inputTestID ?? `${testID}.input`}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmit}
           onFocus={() => setFocused(true)}
@@ -54,7 +56,7 @@ const Search: React.FC<SearchProps> = (props) => {
         style={styles.filters}
         pressScale={0.97}
         accessibilityLabel={filtersAccessibilityLabel}
-        testID={`${testID}.filters`}
+        testID={filtersTestID ?? `${testID}.filters`}
         onPress={onFiltersPress}
       >
         <Icon name="filters" size={20} color="textPrimary" />

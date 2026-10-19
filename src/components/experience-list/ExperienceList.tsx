@@ -24,7 +24,7 @@ const ExperienceList = ({
         <ExperienceCard
           key={item.id}
           item={item}
-          testID={testID ? `${testID}.${item.id}` : undefined}
+          testID={item.testID ?? (testID ? `${testID}.${item.id}` : undefined)}
           onPress={onItemPress}
         />
       ))}

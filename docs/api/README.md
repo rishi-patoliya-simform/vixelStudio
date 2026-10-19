@@ -4,8 +4,9 @@ One report per endpoint group for the backend team. The app calls every endpoint
 `createAsyncThunkWithCancelToken`; until a backend exists the calls are answered by the mock transport in `src/mocks`
 (`EXPO_PUBLIC_USE_MOCK_API=false` goes live, the mock mode is in `src/mocks/mode.json`: `ok`, `empty`, `error`, `slow`).
 
-| Group | Endpoints        | Report             |
-| ----- | ---------------- | ------------------ |
-| auth  | POST /auth/login | [auth.md](auth.md) |
+| Group       | Endpoints        | Report                           |
+| ----------- | ---------------- | -------------------------------- |
+| auth        | POST /auth/login | [auth.md](auth.md)               |
+| experiences | GET /experiences | [experiences.md](experiences.md) |
 
-The mockup lists no repeating data (no entities), so there are no read endpoints yet. Add a report with each endpoint.
+Add a report with each endpoint.

@@ -29,6 +29,8 @@ export interface ExperienceItem {
   price?: string;
   /** Thumbnail gradient, from top-left to bottom-right. */
   gradient: [ExperienceGradientColor, ExperienceGradientColor];
+  /** Overrides the card testID (default `<list testID>.<id>`). */
+  testID?: string;
   /** Overrides the default accessibility label. */
   accessibilityLabel?: string;
 }

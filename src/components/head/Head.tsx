@@ -15,6 +15,7 @@ import type { HeadProps } from './HeadTypes';
  */
 const Head = ({
   title,
+  eyebrow,
   initials,
   onAvatarPress,
   avatarAccessibilityLabel,
@@ -40,6 +41,11 @@ const Head = ({
   return (
     <View style={[styles.container, style]} testID={testID}>
       <View style={styles.titleWrapper}>
+        {eyebrow ? (
+          <Text variant="body13Semi" color="textSecondary" numberOfLines={1}>
+            {eyebrow}
+          </Text>
+        ) : null}
         <Text variant="heading24" accessibilityRole="header" numberOfLines={1}>
           {title}
         </Text>

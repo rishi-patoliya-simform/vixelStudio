@@ -15,6 +15,10 @@ export interface SearchProps {
   customStyle?: StyleProp<ViewStyle>;
   /** Prefix of the inner controls' testIDs (`<testID>.input`, `<testID>.filters`). */
   testID?: string;
+  /** Overrides the field's testID (default `<testID>.input`). */
+  inputTestID?: string;
+  /** Overrides the filters button's testID (default `<testID>.filters`). */
+  filtersTestID?: string;
   /** Accessibility label of the field. */
   accessibilityLabel?: string;
   /** Accessibility label of the filters button. */

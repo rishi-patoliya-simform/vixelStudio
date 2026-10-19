@@ -1,3 +1,4 @@
+import { EXPERIENCES, FEATURED_EXPERIENCE_IDS } from '../constants/ExperienceData';
 import login from './login.json';
 
 /**
@@ -29,5 +30,15 @@ export const MOCK_ROUTES: MockRoute[] = [
       (body as { password?: string } | undefined)?.password === 'wrongpass'
         ? { status: 401, data: { message: 'That email and password don\u2019t match.' } }
         : undefined
+  },
+  {
+    name: 'experiences',
+    method: 'get',
+    path: '/experiences',
+    respond: () => ({
+      items: JSON.parse(JSON.stringify(EXPERIENCES)),
+      featuredIds: [...FEATURED_EXPERIENCE_IDS]
+    }),
+    respondEmpty: () => ({ items: [], featuredIds: [] })
   }
 ];
