@@ -22,3 +22,6 @@ export * from './section-header';
 export * from './detail-nav';
 export * from './hero';
 export * from './experience-list';
+export * from './tag';
+export * from './facts';
+export * from './accordion';
