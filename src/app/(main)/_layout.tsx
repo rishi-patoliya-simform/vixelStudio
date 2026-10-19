@@ -38,7 +38,7 @@ const MainLayout: FC = (): React.ReactElement => {
         name="ava-mitchell-sheet"
         options={{
           presentation: 'transparentModal',
-          animation: 'slide_from_bottom',
+          animation: 'none',
           contentStyle: { backgroundColor: Colors[theme]?.transparent }
         }}
       />
