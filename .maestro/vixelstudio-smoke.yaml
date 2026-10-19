@@ -1,0 +1,102 @@
+# VixelStudio smoke test: login, post-login navigation, theme toggles, sign up.
+# Run: agent-device test .maestro/vixelstudio-smoke.yaml --maestro --platform ios
+appId: com.simform.vixelstudio.dev
+env:
+  EMAIL: test@example.com
+  PASSWORD: Test@1234
+  SIGNUP_NAME: Test User
+  SIGNUP_EMAIL: newuser@example.com
+---
+# 1. Launch and reach Sign In (dev client: pick the Metro server if the launcher shows;
+#    clearState is avoided because it also wipes the dev client's saved server)
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    text: "vixelstudio-dev, http://.*"
+    optional: true
+- extendedWaitUntil:
+    visible: "Welcome Back|Home Screen"
+    timeout: 30000
+# Already logged in from a previous run: log out first
+- runFlow:
+    when:
+      visible: "Home Screen"
+    commands:
+      - tapOn: "Profile"
+      - tapOn: "Logout"
+- assertVisible: "Welcome Back"
+- assertVisible: "Sign in to continue to your account"
+
+# 2. Validation: invalid email shows an error
+- tapOn:
+    point: "50%,27%"        # Email field
+- inputText: "abc"
+- assertVisible: "Please enter a valid email address."
+
+# 3. Valid login lands on Home
+- eraseText: 10
+- inputText: ${EMAIL}
+- tapOn:
+    point: "50%,38%"        # Password field
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn: "Sign In"
+- extendedWaitUntil:
+    visible: "Details"
+    timeout: 10000
+# iOS "Save Password?" sheet may appear
+- tapOn:
+    text: "Not Now"
+    optional: true
+
+# 4. Home: Details and back
+- tapOn: "Details"
+- assertVisible: "Details Screen"
+- tapOn:
+    point: "9%,10%"         # back chevron (no accessibility label)
+- assertVisible: "Home Screen"
+
+# 5. Home: theme buttons
+- tapOn: "Light Theme"
+- assertVisible: "Dark Theme"
+- tapOn: "Dark Theme"
+- assertVisible: "Light Theme"
+
+# 6. Tabs: Profile, back to Home, Profile again
+- tapOn: "Profile"
+- assertVisible: "Logout"
+- tapOn: "Home"
+- assertVisible: "Home Screen"
+- tapOn: "Profile"
+
+# 7. Logout returns to Sign In
+- tapOn: "Logout"
+- assertVisible: "Welcome Back"
+
+# 8. Sign In -> Sign Up -> Sign In link navigation
+- tapOn:
+    point: "72%,54%"        # "Sign Up" word in the footer link
+- assertVisible: "Create Account"
+- tapOn:
+    point: "72%,64%"        # "Sign In" word in the footer link
+- assertVisible: "Welcome Back"
+
+# 9. Sign Up creates an account and lands on Home
+- tapOn:
+    point: "72%,54%"
+- assertVisible: "Create Account"
+- tapOn:
+    point: "50%,27%"        # Name
+- inputText: ${SIGNUP_NAME}
+- tapOn:
+    point: "50%,35%"        # Email
+- inputText: ${SIGNUP_EMAIL}
+- tapOn:
+    point: "50%,47%"        # Password
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    point: "50%,58%"        # Sign Up button
+- extendedWaitUntil:
+    visible: "Details"
+    timeout: 10000
