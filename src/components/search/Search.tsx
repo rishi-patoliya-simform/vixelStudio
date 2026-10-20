@@ -20,6 +20,7 @@ const Search: React.FC<SearchProps> = (props) => {
     value,
     onChangeText,
     onSubmit,
+    onFocusChange,
     onFiltersPress,
     placeholder,
     customStyle,
@@ -48,8 +49,14 @@ const Search: React.FC<SearchProps> = (props) => {
           testID={inputTestID ?? `${testID}.input`}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmit}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onFocus={() => {
+            setFocused(true);
+            onFocusChange?.(true);
+          }}
+          onBlur={() => {
+            setFocused(false);
+            onFocusChange?.(false);
+          }}
         />
       </View>
       <Pressable

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -46,7 +46,10 @@ const TABS: TabbarItem[] = [
 const ExploreModalScreen: React.FC = (): React.ReactElement => {
   const { styles } = useTheme(styleSheet);
   const insets = useSafeAreaInsets();
-  const isKeyboardVisible = useKeyboardState((state) => state.isVisible);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  // the global keyboard state can stay "visible" when the screen opens over the login keyboard:
+  // only the screen's own search field may lift the layout and hide the tab bar
+  const isKeyboardVisible = useKeyboardState((state) => state.isVisible) && isSearchFocused;
   const keyboardHeight = useKeyboardState((state) => state.height);
   const explore = useExploreModal();
   // Tabbar: top s6 + 54 tab + bottom s4 + home-indicator inset
@@ -138,6 +141,7 @@ const ExploreModalScreen: React.FC = (): React.ReactElement => {
         inputTestID={`${TEST_ID}.searchInput`}
         filtersTestID={`${TEST_ID}.filters`}
         onChangeText={explore.onQueryChange}
+        onFocusChange={setIsSearchFocused}
       />
       <View>
         <Chips

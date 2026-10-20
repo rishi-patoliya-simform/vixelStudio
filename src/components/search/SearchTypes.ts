@@ -7,6 +7,8 @@ export interface SearchProps {
   onChangeText?: (text: string) => void;
   /** Called when the keyboard search key is pressed. */
   onSubmit?: () => void;
+  /** Called when the field gains or loses focus. */
+  onFocusChange?: (focused: boolean) => void;
   /** Called when the filters button is pressed. */
   onFiltersPress?: () => void;
   /** Placeholder text of the field. */

@@ -1,6 +1,6 @@
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Keyboard } from 'react-native';
 import { ROUTES, Strings } from '../../../constants';
 import { useFormFocus } from '../../../hooks';
 import { AuthActions, AuthSelectors, useAppDispatch, useAppSelector } from '../../../redux';
@@ -30,6 +30,10 @@ const useWelcomeBack = () => {
         })
       );
       if (AuthActions.loginRequest.fulfilled.match(result)) {
+        // close the keyboard first so ExploreModal does not open with a stale keyboard state;
+        // not KeyboardController.dismiss(): its promise waits for a hide event that never comes
+        // when the library already thinks the keyboard is visible, so navigation never happened
+        Keyboard.dismiss();
         navigateWithPush(ROUTES.ExploreModal);
       }
     }
