@@ -1,23 +1,26 @@
 import React from 'react';
-import { Animated, View } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Pressable } from '../../../components';
+import { ScrollView } from '../../../components';
 import { Strings } from '../../../constants';
 import { useTheme } from '../../../hooks';
-import { spacing } from '../../../theme';
+import { scale, spacing } from '../../../theme';
 import styleSheet from './AvaMitchellSheetStyles';
 import { LogoutButton, ProfileHeader, ProfileMenu } from './components';
 import useAvaMitchellSheet from './useAvaMitchellSheet';
 
 /**
- * AvaMitchellSheet (sheet, transparentModal): the profile sheet over the Explore modal.
- * Own slide-up panel with a fading backdrop; swipe down, backdrop tap and Android back close it.
+ * AvaMitchellSheet (Profile tab): the profile screen. Avatar, name and email, the settings menu
+ * and Log out; the tabs layout draws the tab bar.
  * @returns {React.ReactElement} A React element.
  */
 const AvaMitchellSheetScreen: React.FC = (): React.ReactElement => {
   const { styles } = useTheme(styleSheet);
-  const { bottom } = useSafeAreaInsets();
-  const sheet = useAvaMitchellSheet();
+  const insets = useSafeAreaInsets();
+  const profile = useAvaMitchellSheet();
+  // the tab bar floats over the content: top s6 + 54 tab + bottom s4 + home-indicator inset
+  const tabBarHeight = spacing.s6 + scale(54) + spacing.s4 + insets.bottom;
+  const contentStyle = { paddingBottom: spacing.s24 + tabBarHeight, paddingTop: insets.top };
 
   return (
     <View
@@ -25,33 +28,16 @@ const AvaMitchellSheetScreen: React.FC = (): React.ReactElement => {
       testID="screen.AvaMitchellSheet"
       accessibilityLabel={Strings.Routes.avaMitchellSheet}
     >
-      <Animated.View
-        pointerEvents="none"
-        style={[styles.backdrop, { opacity: sheet.backdropOpacity }]}
-      />
-      {/* sits in the flow above the panel, so its centre is on the visible backdrop (a full-screen one was centred under the panel) */}
-      <Pressable
-        style={styles.backdropPress}
-        accessibilityLabel={Strings.AvaMitchell.closeSheet}
-        hitSlop={0}
-        onPress={sheet.close}
-      />
-      <Animated.View
-        style={[
-          styles.panel,
-          { paddingBottom: spacing.s24 + bottom, transform: [{ translateY: sheet.translateY }] }
-        ]}
-        {...sheet.panHandlers}
-      >
+      <ScrollView contentContainerStyle={contentStyle}>
         <ProfileHeader />
         <ProfileMenu
-          isDarkAppearance={sheet.isDarkAppearance}
-          isNotificationsOn={sheet.isNotificationsOn}
-          onToggleDarkAppearance={sheet.toggleDarkAppearance}
-          onToggleNotifications={sheet.toggleNotifications}
+          isDarkAppearance={profile.isDarkAppearance}
+          isNotificationsOn={profile.isNotificationsOn}
+          onToggleDarkAppearance={profile.toggleDarkAppearance}
+          onToggleNotifications={profile.toggleNotifications}
         />
-        <LogoutButton onPress={sheet.logOut} />
-      </Animated.View>
+        <LogoutButton onPress={profile.logOut} />
+      </ScrollView>
     </View>
   );
 };

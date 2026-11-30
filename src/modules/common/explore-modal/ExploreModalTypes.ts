@@ -23,5 +23,4 @@ export interface UseExploreModalResult {
   onExperiencePress: (id: string) => void;
   onQueryChange: (text: string) => void;
   onRetry: () => void;
-  onTabChange: (key: string) => void;
 }

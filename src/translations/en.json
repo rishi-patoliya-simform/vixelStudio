@@ -87,8 +87,7 @@
     "notifications": "Notifications",
     "notificationsHint": "Booking updates",
     "darkAppearance": "Dark appearance",
-    "logOut": "Log out",
-    "closeSheet": "Close profile"
+    "logOut": "Log out"
   },
   "experienceDetail": {
     "back": "Back",

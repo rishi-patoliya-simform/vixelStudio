@@ -145,8 +145,7 @@ const AvaMitchell = freezeStringsObject({
   notifications: I18n.t('avaMitchell:notifications'),
   notificationsHint: I18n.t('avaMitchell:notificationsHint'),
   darkAppearance: I18n.t('avaMitchell:darkAppearance'),
-  logOut: I18n.t('avaMitchell:logOut'),
-  closeSheet: I18n.t('avaMitchell:closeSheet')
+  logOut: I18n.t('avaMitchell:logOut')
 });
 
 const ExperienceDetail = freezeStringsObject({

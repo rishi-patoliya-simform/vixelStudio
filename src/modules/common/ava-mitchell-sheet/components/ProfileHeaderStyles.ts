@@ -18,7 +18,7 @@ const styles = (_theme: ThemeMode) =>
     },
     container: {
       alignItems: 'center',
-      // the mockup's 74 px top padding sits under a 46 px status bar the sheet does not have: 28 px
+      // the mockup's 74 px top padding includes its 46 px drawn status bar; the screen adds the real inset
       paddingBottom: spacing.s8,
       paddingHorizontal: spacing.s20,
       paddingTop: spacing.s28

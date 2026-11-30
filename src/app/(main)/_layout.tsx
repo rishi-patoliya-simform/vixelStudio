@@ -4,7 +4,7 @@ import { useTheme } from '../../hooks';
 import { Colors } from '../../theme';
 
 /**
- * The main stack: WelcomeBack and the overlay routes (modals and the sheet) drawn over it.
+ * The main stack: WelcomeBack, the tabs (Explore and Profile) and the detail modals drawn over it.
  * @returns {React.ReactElement} The layout.
  */
 const MainLayout: FC = (): React.ReactElement => {
@@ -19,7 +19,7 @@ const MainLayout: FC = (): React.ReactElement => {
     >
       <Stack.Screen name="welcome-back" />
       <Stack.Screen
-        name="explore-modal"
+        name="(tabs)"
         options={{
           presentation: 'transparentModal',
           animation: 'slide_from_bottom',
@@ -31,14 +31,6 @@ const MainLayout: FC = (): React.ReactElement => {
         options={{
           presentation: 'transparentModal',
           animation: 'slide_from_bottom',
-          contentStyle: { backgroundColor: Colors[theme]?.transparent }
-        }}
-      />
-      <Stack.Screen
-        name="ava-mitchell-sheet"
-        options={{
-          presentation: 'transparentModal',
-          animation: 'none',
           contentStyle: { backgroundColor: Colors[theme]?.transparent }
         }}
       />

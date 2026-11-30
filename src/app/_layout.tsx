@@ -7,6 +7,7 @@ import 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
+import { ThemeTransitionProvider } from '../components';
 import { AppEnvConst } from '../constants';
 import { useTheme } from '../hooks';
 import { persistor, store } from '../redux';
@@ -83,7 +84,9 @@ const ThemedNavigator: FC = (): React.ReactElement => {
         backgroundColor={Colors[theme]?.background}
         barStyle={isDark ? 'light-content' : 'dark-content'}
       />
-      <RootNavigator />
+      <ThemeTransitionProvider>
+        <RootNavigator />
+      </ThemeTransitionProvider>
     </ThemeProvider>
   );
 };

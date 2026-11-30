@@ -11,9 +11,7 @@ import {
   ScrollView,
   Search,
   SectionHeader,
-  Tabbar,
-  type ChipItem,
-  type TabbarItem
+  type ChipItem
 } from '../../../components';
 import { Strings } from '../../../constants';
 import { useTheme } from '../../../hooks';
@@ -33,14 +31,9 @@ const CATEGORY_CHIPS: ChipItem[] = [
   { id: 'wellness', label: Strings.Explore.wellness }
 ];
 
-const TABS: TabbarItem[] = [
-  { key: 'home', label: Strings.Explore.tabHome, icon: 'home', testID: `${TEST_ID}.home` },
-  { key: 'profile', label: Strings.Explore.tabProfile, icon: 'user', testID: `${TEST_ID}.profile` }
-];
-
 /**
- * ExploreModal (modal, modal): the home of the app. A pinned header, search and category chips
- * over a scrolling featured carousel and experience list, with a bottom tab bar.
+ * ExploreModal (Home tab): the home of the app. A pinned header, search and category chips
+ * over a scrolling featured carousel and experience list; the tabs layout draws the tab bar.
  * @returns {React.ReactElement} A React element.
  */
 const ExploreModalScreen: React.FC = (): React.ReactElement => {
@@ -48,7 +41,7 @@ const ExploreModalScreen: React.FC = (): React.ReactElement => {
   const insets = useSafeAreaInsets();
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   // the global keyboard state can stay "visible" when the screen opens over the login keyboard:
-  // only the screen's own search field may lift the layout and hide the tab bar
+  // only the screen's own search field may lift the layout above the keyboard
   const isKeyboardVisible = useKeyboardState((state) => state.isVisible) && isSearchFocused;
   const keyboardHeight = useKeyboardState((state) => state.height);
   const explore = useExploreModal();
@@ -152,14 +145,6 @@ const ExploreModalScreen: React.FC = (): React.ReactElement => {
         />
       </View>
       {content}
-      {isKeyboardVisible ? null : (
-        <Tabbar
-          tabs={TABS}
-          activeKey="home"
-          testID={`${TEST_ID}.tabbar`}
-          onChange={explore.onTabChange}
-        />
-      )}
     </View>
   );
 };

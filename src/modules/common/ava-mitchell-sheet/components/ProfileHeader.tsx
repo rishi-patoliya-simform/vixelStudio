@@ -7,7 +7,7 @@ import { Colors } from '../../../../theme';
 import styleSheet from './ProfileHeaderStyles';
 
 /**
- * Top of the profile sheet: the gradient initials avatar, the name and the email.
+ * Top of the profile screen: the gradient initials avatar, the name and the email.
  * @returns {React.ReactElement} A React element.
  */
 const ProfileHeader: React.FC = (): React.ReactElement => {

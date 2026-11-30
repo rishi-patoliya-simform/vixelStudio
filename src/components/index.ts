@@ -26,3 +26,4 @@ export * from './tag';
 export * from './facts';
 export * from './accordion';
 export * from './book-bar';
+export * from './theme-transition';

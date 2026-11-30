@@ -104,17 +104,6 @@ const useExploreModal = (): UseExploreModalResult => {
     navigateWithPush(isFood ? ROUTES.FoodModal : ROUTES.NatureModal, { id });
   };
 
-  /**
-   * Handles a tab press: Profile opens the profile sheet, Home is the current screen.
-   * @param {string} key - The pressed tab key.
-   * @returns {void}
-   */
-  const onTabChange = (key: string): void => {
-    if (key === 'profile') {
-      navigateWithPush(ROUTES.AvaMitchellSheet);
-    }
-  };
-
   return {
     categoryId,
     featuredItems: featured.map(toItem),
@@ -125,8 +114,7 @@ const useExploreModal = (): UseExploreModalResult => {
     onCategorySelect: setCategoryId,
     onExperiencePress,
     onQueryChange: setQuery,
-    onRetry: load,
-    onTabChange
+    onRetry: load
   };
 };
 

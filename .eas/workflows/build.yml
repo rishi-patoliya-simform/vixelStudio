@@ -1,0 +1,43 @@
+name: Build
+
+# Automatic: every push to the `test` branch builds the preview profile for both platforms.
+# Manual:    `npx eas-cli workflow:run .eas/workflows/build.yml -F profile=preview -F platform=all`
+on:
+  push:
+    branches: ['test']
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        description: EAS build profile from eas.json
+        options:
+          - development
+          - preview
+          - production
+        default: preview
+      platform:
+        type: choice
+        description: Platform(s) to build
+        options:
+          - all
+          - android
+          - ios
+        default: all
+
+# Push runs have no inputs, so they fall back to platform=all and profile=preview.
+jobs:
+  build_android:
+    name: Build Android
+    if: ${{ (inputs.platform || 'all') == 'all' || inputs.platform == 'android' }}
+    type: build
+    params:
+      platform: android
+      profile: ${{ inputs.profile || 'preview' }}
+
+  build_ios:
+    name: Build iOS
+    if: ${{ (inputs.platform || 'all') == 'all' || inputs.platform == 'ios' }}
+    type: build
+    params:
+      platform: ios
+      profile: ${{ inputs.profile || 'preview' }}
